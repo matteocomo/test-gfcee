@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Costa degli Etruschi Epic - Marathon MTB UCI. 27ª Edizione, Marina di Bibbona. Percorsi Marathon e Classic nel cuore della Toscana." />
+  <title>Costa degli Etruschi Epic | Marathon MTB UCI XCM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF4D00;
+      --orange-light: #FF7B00;
+      --orange-glow: rgba(255, 77, 0, 0.35);
+      --black: #050505;
+      --dark: #0A0A0A;
+      --surface: #111111;
+      --surface-elevated: #161616;
+      --text: #F0F0F0;
+      --text-muted: #999999;
+      --border: rgba(255, 77, 0, 0.12);
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .bebas {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      background: rgba(5,5,5,0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--orange);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo svg { width: 28px; height: 28px; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 0%, var(--black) 90%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 5%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      background: rgba(255, 77, 0, 0.08);
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 1s ease both;
+    }
+
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 10vw, 7.5rem);
+      background: linear-gradient(135deg, #fff 20%, var(--orange-light) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      animation: fadeInUp 1s 0.2s ease both;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      animation: fadeInUp 1s 0.4s ease both;
+    }
+
+    .hero-date {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--orange);
+      letter-spacing: 3px;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s 0.6s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s 0.8s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 1rem 2.2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), var(--orange-light));
+      color: #000;
+      box-shadow: 0 0 30px var(--orange-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(255, 77, 0, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator svg {
+      width: 32px; height: 32px;
+      stroke: var(--orange);
+      opacity: 0.6;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      padding: 100px 5%;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: #fff;
+      display: inline-block;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; left: 0;
+      width: 60px; height: 4px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-top: 1.5rem;
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-bar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    /* CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(255,77,0,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 77, 0, 0.3);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 30px var(--orange-glow);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      margin-bottom: 1.5rem;
+      stroke: var(--orange);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      color: #fff;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .card ul li {
+      padding: 0.4rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* PERCORSI */
+    .route-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .route-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .route-stat {
+      flex: 1;
+      min-width: 120px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .route-stat .value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--orange);
+      display: block;
+    }
+
+    .route-stat .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .route-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 77, 0, 0.12);
+      color: var(--orange-light);
+      border: 1px solid rgba(255, 77, 0, 0.2);
+      margin-bottom: 0.5rem;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--orange), transparent);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 1.5rem 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .timeline-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+    .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+
+    .timeline-dot {
+      position: absolute;
+      top: 2rem;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid var(--black);
+      box-shadow: 0 0 20px var(--orange-glow);
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+    .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+
+    .timeline-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-content .time {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .timeline-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-day {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(180deg, rgba(255,77,0,0.08), var(--surface));
+      border-color: rgba(255, 77, 0, 0.4);
+      transform: scale(1.05);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,77,0,0.1);
+      z-index: 2;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 77, 0, 0.3);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.05) translateY(-6px);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-card .price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--orange);
+      line-height: 1;
+      margin: 1rem 0;
+    }
+
+    .pricing-card .price span {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    .pricing-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features li {
+      padding: 0.6rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li svg {
+      width: 16px; height: 16px;
+      stroke: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* COMBINATA */
+    .combinata-banner {
+      background: linear-gradient(135deg, rgba(255,77,0,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    .combinata-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,77,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .combinata-banner h3 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .combinata-banner p {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 77, 0, 0.12);
+      border: 1.5px dashed rgba(255, 77, 0, 0.4);
+      color: var(--orange-light);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+
+    /* INFO PRATICHE */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .info-map {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 250px;
+      background: radial-gradient(circle at 50% 50%, rgba(255,77,0,0.08), transparent 70%);
+      border: 1px dashed rgba(255,77,0,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .map-placeholder svg {
+      width: 64px; height: 64px;
+      stroke: var(--orange);
+      opacity: 0.4;
+    }
+
+    .info-details h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+      margin-top: 2rem;
+    }
+
+    .info-details h3:first-child { margin-top: 0; }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .detail-row svg {
+      width: 22px; height: 22px;
+      stroke: var(--orange);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .detail-row div strong {
+      color: #fff;
+      font-size: 0.95rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .detail-row div span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 30px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 2rem;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: scale(1); }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 72px; right: -100%;
+        width: 100%; height: calc(100vh - 72px);
+        background: rgba(5,5,5,0.97);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        transition: right 0.35s ease;
+      }
+      .nav-links.active { right: 0; }
+      .menu-btn { display: block; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .timeline::before { left: 20px; }
+      .timeline-item { width: 100%; left: 0 !important; padding-left: 50px; padding-right: 0; text-align: left !important; }
+      .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { left: 12px; right: auto; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta { flex-direction: column; width: 100%; }
+      .btn { width: 100%; justify-content: center; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/>
+          <path d="M15 17.5V6.5L9 13l-3.5-3.5"/><path d="M15 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+        </svg>
+        Etruschi Epic
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#la-gara">La Gara</a></li>
+        <li><a href="#percorsi">Percorsi</a></li>
+        <li><a href="#programma">Programma</a></li>
+        <li><a href="#iscrizioni">Iscrizioni</a></li>
+        <li><a href="#servizi">Servizi</a></li>
+        <li><a href="#info">Info</a></li>
+      </ul>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        27ª Edizione UCI XCM
+      </div>
+      <h1>Costa degli<br>Etruschi Epic</h1>
+      <p class="hero-sub">La marathon MTB che divide il confine tra fatica e paesaggio. Tra la Macchia della Magona e il mare della Toscana.</p>
+      <div class="hero-date">17 Maggio 2026 — Marina di Bibbona (LI)</div>
+      <div class="hero-cta">
+        <a href="#iscrizioni" class="btn btn-primary">
+          Iscriviti Ora
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#percorsi" class="btn btn-outline">Esplora i Percorsi</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <h3 class="counter" data-target="73">0</h3>
+        <p>Km Marathon</p>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <h3 class="counter" data-target="1900">0</h3>
+        <p>Metri D+ Marathon</p>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <h3 class="counter" data-target="57">0</h3>
+        <p>Km Classic</p>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <h3 class="counter" data-target="1400">0</h3>
+        <p>Metri D+ Classic</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LA GARA -->
+  <section id="la-gara">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>La Gara</h2>
+        <p>Non è una XC corta. È una prova XCM / granfondo marathon, lunga, tecnica e pensata per biker allenati e amatori evoluti che vogliono spingersi oltre.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+          <h3>Territorio</h3>
+          <p>La gara è profondamente legata alla <strong>Costa degli Etruschi</strong> e al paesaggio della <strong>Magona</strong>. Un connubio perfetto tra componente sportiva e turistica, in una delle zone più spettacolari della provincia di Livorno.</p>
+        </div>
+        <div class="card reveal delay-1">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+          <h3>Prestigio</h3>
+          <p>Evento <strong>UCI XCM</strong>, inserito nei circuiti nazionali <strong>Coppa Toscana MTB</strong>, <strong>Deltos Cup</strong> e <strong>RampiTek</strong>. Presenza di atleti internazionali e forte richiamo tra i maratoneti italiani.</p>
+        </div>
+        <div class="card reveal delay-2">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <h3>Organizzazione</h3>
+          <p>A cura del <strong>MTB Club Cecina</strong>. Logistica da villaggio gara con segreteria, ritiro numeri, pasta party e premiazioni centralizzate nell'area camping.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCORSI -->
+  <section id="percorsi" style="background: var(--surface);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>I Percorsi</h2>
+        <p>Due distanze per due tipologie di sfida. Stesso territorio, stessa anima, diversa intensità.</p>
+      </div>
+      <div class="cards-grid">
+        <!-- MARATHON -->
+        <div class="card route-card reveal">
+          <div>
+            <span class="route-badge">XCM Marathon</span>
+            <h3>Il Re della Magona</h3>
+            <p>Il percorso regina della Costa degli Etruschi Epic. Tecnico, lungo, selvaggio. Pensato per chi ha allenato la resistenza e vuole misurarsi con la Magona nel modo più completo.</p>
+          </div>
+          <div class="route-meta">
+            <div class="route-stat">
+              <span class="value counter" data-target="73">0</span>
+              <span class="label">Chilometri</span>
+            </div>
+            <div class="route-stat">
+              <span class="value counter" data-target="1900">0</span>
+              <span class="label">Dislivello m+</span>
+            </div>
+          </div>
+          <ul>
+            <li>Partenza ore 9:30</li>
+            <li>Terreno vario e scenografico</li>
+            <li>Tratti tecnici nella Macchia della Magona</li>
+            <li>Arrivo in zona Via dei Cavalleggeri Nord</li>
+          </ul>
+        </div>
+
+        <!-- CLASSIC -->
+        <div class="card route-card reveal delay-1">
+          <div>
+            <span class="route-badge">XCM Classic</span>
+            <h3>L'Eroe della Costa</h3>
+            <p>La distanza Classic non è una scorciatoia, ma un percorso impegnativo e completo che taglia alcuni tratti più estremi mantenendo intatto il carattere marathon della gara.</p>
+          </div>
+          <div class="route-meta">
+            <div class="route-stat">
+              <span class="value counter" data-target="57">0</span>
+              <span class="label">Chilometri</span>
+            </div>
+            <div class="route-stat">
+              <span class="value counter" data-target="1400">0</span>
+              <span class="label">Dislivello m+</span>
+            </div>
+          </div>
+          <ul>
+            <li>Partenza ore 9:45</li>
+            <li>Adatto a amatori evoluti</li>
+            <li>Paesaggio costiero e boschi interni</li>
+            <li>Stessa area arrivo del Marathon</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMMA -->
+  <section id="programma">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center;">
+        <h2 style="display: inline-block;">Programma Gara</h2>
+        <p style="margin-left: auto; margin-right: auto;">Cronoprogramma ufficiale FCI. Sabato dedicato a verifiche e prove, domenica tutto in sella.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-day">Sabato 16 Maggio</span>
+            <span class="time">15:00 – 18:30</span>
+            <h4>Verifica Tessere</h4>
+            <p>Ritiro pacchi gara e verifica documenti presso il villaggio gara in area Camping Free Time.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-day">Sabato 16 Maggio</span>
+            <span class="time">15:00 – 18:00</span>
+            <h4>Prove Ufficiali Percorso</h4>
+            <p>Apertura tracciato per ricognizioni ufficiali e test pre-gara nel tardo pomeriggio.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-day">Domenica 17 Maggio</span>
+            <span class="time">07:30 – 08:30</span>
+            <h4>Verifica Tessere Mattutina</h4>
+            <p>Ultimo fascicolo per ritiro numeri e verifiche del mattino prima della partenza.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-day">Domenica 17 Maggio</span>
+            <span class="time">09:15</span>
+            <h4>Formazione Griglie</h4>
+            <p>Posizionamento atleti nelle griglie di partenza 15 minuti prima del via ufficiale.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-day">Domenica 17 Maggio</span>
+            <span class="time">09:30 / 09:45</span>
+            <h4>Partenze</h4>
+            <p>Via Marathon alle 9:30. Via Classic alle 9:45. Partenza/arrivo in zona Via dei Cavalleggeri Nord.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-day">Domenica 17 Maggio</span>
+            <span class="time">14:00</span>
+            <h4>Premiazione</h4>
+            <p>Cerimonia di premiazione ufficiale nel villaggio gara con riconoscimenti e festeggiamenti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISCRIZIONI -->
+  <section id="iscrizioni" style="background: var(--surface);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Iscrizioni</h2>
+        <p>Quote scalari in base alla data di iscrizione. Possibilità di iscrizione in loco fino a esaurimento posti.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <h3>Early Bird</h3>
+          <div class="price">35<span>€</span></div>
+          <p>Fino al 30 Aprile 2026</p>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Partenza ufficiale</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Pasta Party incluso</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Servizio lavaggio bici</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Docce e spogliatoi</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="width:100%; justify-content:center;">Scaduta</a>
+        </div>
+
+        <div class="pricing-card featured reveal delay-1">
+          <span class="pricing-badge">Standard</span>
+          <h3>Standard</h3>
+          <div class="price">45<span>€</span></div>
+          <p>Dal 1° al 14 Maggio 2026</p>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Partenza ufficiale</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Pasta Party incluso</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Servizio lavaggio bici</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Docce e spogliatoi</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Assistenza meccanica base</li>
+          </ul>
+          <a href="#" class="btn btn-primary" style="width:100%; justify-content:center;">Iscriviti</a>
+        </div>
+
+        <div class="pricing-card reveal delay-2">
+          <h3>Last Minute</h3>
+          <div class="price">50<span>€</span></div>
+          <p>16 e 17 Maggio in loco</p>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Iscrizione sul posto</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Pasta Party incluso</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Servizio lavaggio bici</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Docce e spogliatoi</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="width:100%; justify-content:center;">In Loco</a>
+        </div>
+      </div>
+
+      <!-- COMBINATA -->
+      <div class="combinata-banner reveal">
+        <h3>Etruscan Legend</h3>
+        <p>Partecipa anche alla <strong>Capoliveri Legend Cup</strong>. La combinata ufficiale <strong>"Etruscan Legend – The UCI Tuscany MTB Marathons"</strong> unisce le due grandi marathon toscane in un unico circuito di prestigio.</p>
+        <div class="code-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h.01"/><path d="M17 8h.01"/></svg>
+          EPICRACE26
+        </div>
+        <p style="margin-top:1rem; font-size:0.85rem;">Codice sconto valido nelle strutture convenzionate dal 14 al 19 Maggio 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIZI -->
+  <section id="servizi">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Servizi Atleti</h2>
+        <p>Un vero villaggio gara per rider e accompagnatori. Non solo una corsa, ma un weekend sportivo sulla costa toscana.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <div class="card reveal" style="text-align:center;">
+          <svg class="card-icon" style="margin:0 auto 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/>
+            <path d="M14 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3Z"/>
+            <path d="M10 2v10"/><path d="M14 2v10"/><path d="M8.5 2h7"/>
+          </svg>
+          <h3 style="font-size:1.4rem;">Pasta Party</h3>
+          <p>Ristorazione post-gara inclusa per tutti gli iscritti nel villaggio gara.</p>
+        </div>
+        <div class="card reveal delay-1" style="text-align:center;">
+          <svg class="card-icon" style="margin:0 auto 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+          </svg>
+          <h3 style="font-size:1.4rem;">Lavaggio Bici</h3>
+          <p>Area dedicata alla pulizia delle mtb al termine della fatica.</p>
+        </div>
+        <div class="card reveal delay-2" style="text-align:center;">
+          <svg class="card-icon" style="margin:0 auto 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21h6"/><path d="M10 21V11a2 2 0 0 1 4 0v10"/>
+            <path d="M8 7a4 4 0 0 1 8 0v4H8V7Z"/>
+          </svg>
+          <h3 style="font-size:1.4rem;">Docce & Spogliatoi</h3>
+          <p>Servizi igienici completi presso il quartier generale camping.</p>
+        </div>
+        <div class="card reveal" style="text-align:center;">
+          <svg class="card-icon" style="margin:0 auto 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <h3 style="font-size:1.4rem;">Area Soggiorno</h3>
+          <p>Spazio relax e ristoro per atleti e accompagnatori all'interno del villaggio.</p>
+        </div>
+        <div class="card reveal delay-1" style="text-align:center;">
+          <svg class="card-icon" style="margin:0 auto 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M18 21v-2a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v2"/>
+          </svg>
+          <h3 style="font-size:1.4rem;">Convenzioni Alloggio</h3>
+          <p>Strutture partner a tariffe vantaggiose per il weekend della gara.</p>
+        </div>
+        <div class="card reveal delay-2" style="text-align:center;">
+          <svg class="card-icon" style="margin:0 auto 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <h3 style="font-size:1.4rem;">Sconto EPICRACE26</h3>
+          <p>-20% nelle strutture convenzionate dal 14 al 19 Maggio. Codice ufficiale 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO PRATICHE -->
+  <section id="info" style="background: var(--surface);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Info Pratiche</h2>
+        <p>Tutto ciò che serve sapere per arrivare preparati al villaggio gara.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-details reveal">
+          <h3>Quartier Generale</h3>
+          <div class="detail-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong>Camping Free Time / Free Beach</strong>
+              <span>Via dei Cavalleggeri Nord 88, Marina di Bibbona (LI)</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h.01"/><path d="M17 8h.01"/></svg>
+            <div>
+              <strong>Segreteria & Ritiro Numeri</strong>
+              <span>Area Camping Free Time – centralizzata nel villaggio gara</span>
+            </div>
+          </div>
+
+          <h3>Sicurezza & Assistenza</h3>
+          <div class="detail-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <div>
+              <strong>Pronto Soccorso</strong>
+              <span>Cecina (LI), Via Montanara 52B – indicato nel regolamento FCI</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <div>
+              <strong>Classificazione FCI</strong>
+              <span>Evento XCM Abbinata – Costa degli Etruschi Epic 2026</span>
+            </div>
+          </div>
+
+          <h3>Contatti</h3>
+          <div class="detail-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <strong>MTB Club Cecina</strong>
+              <span>Organizzatore ufficiale dell'evento</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-map reveal delay-1">
+          <div class="map-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3 style="font-size:1.5rem; color:#fff; margin-bottom:0.5rem;">Marina di Bibbona</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem; max-width:320px;">
+            Provincia di Livorno, in prossimità della costa degli Etruschi. Facilmente raggiungibile dalla SS1 Aurelia e dall'uscita autostradale di Rosignano.
+          </p>
+          <div style="margin-top:1.5rem; padding:1rem; background:rgba(255,77,0,0.06); border:1px solid rgba(255,77,0,0.15); border-radius:10px;">
+            <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--orange); font-weight:700;">Coordinate Area Gara</span>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Via dei Cavalleggeri Nord, 88<br>57020 Marina di Bibbona LI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Costa degli Etruschi Epic</div>
+      <p class="footer-text">27 anni di storia marathon nel cuore della Toscana. Organizzazione MTB Club Cecina — Evento UCI XCM.</p>
+      <div style="display:flex; gap:1.5rem; justify-content:center; margin-bottom:2rem;">
+        <span style="color:var(--text-muted); font-size:0.85rem;">UCI XCM</span>
+        <span style="color:var(--border);">|</span>
+        <span style="color:var(--text-muted); font-size:0.85rem;">Coppa Toscana MTB</span>
+        <span style="color:var(--border);">|</span>
+        <span style="color:var(--text-muted); font-size:0.85rem;">Deltos Cup</span>
+        <span style="color:var(--border);">|</span>
+        <span style="color:var(--text-muted); font-size:0.85rem;">RampiTek</span>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Costa degli Etruschi Epic. Tutti i diritti riservati. | Abbinata XCM Costa degli Etruschi Epic 2026
+        <div style="max-width: 900px; margin: 0.75rem auto 0; color: var(--text-muted);">Avviso: questo sito è un prototipo dimostrativo realizzato a titolo personale e indipendente, esclusivamente per presentare un concept digitale. Non è un sito ufficiale e non rappresenta associazioni, enti, organizzazioni o collaborazioni.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* --- CANVAS PARTICLES --- */
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let W, H;
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.size = Math.random() * 2 + 0.5;
+        this.isOrange = Math.random() > 0.6;
+        this.alpha = Math.random() * 0.5 + 0.15;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > W) this.vx *= -1;
+        if (this.y < 0 || this.y > H) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        if (this.isOrange) {
+          ctx.fillStyle = `rgba(255, 77, 0, ${this.alpha})`;
+        } else {
+          ctx.fillStyle = `rgba(200, 200, 200, ${this.alpha * 0.6})`;
+        }
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 90; i++) particles.push(new Particle());
+
+    function animateCanvas() {
+      // Sfondo scuro con gradiente sottile
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#050505');
+      grad.addColorStop(1, '#0c0c0c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      particles.forEach(p => { p.update(); p.draw(); });
+
+      // Connessioni leggere
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255, 77, 0, ${0.12 * (1 - dist/140)})`;
+            ctx.lineWidth = 0.6;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    /* --- COUNTERS --- */
+    const counters = document.querySelectorAll('.counter');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = +el.getAttribute('data-target');
+          const duration = 2000;
+          const start = performance.now();
+          const update = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+            const current = Math.floor(ease * target);
+            el.innerText = current.toLocaleString('it-IT');
+            if (progress < 1) requestAnimationFrame(update);
+            else el.innerText = target.toLocaleString('it-IT');
+          };
+          requestAnimationFrame(update);
+          countObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => countObserver.observe(c));
+
+    /* --- REVEAL ON SCROLL --- */
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => revealObserver.observe(r));
+
+    /* --- TIMELINE REVEAL --- */
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('active'), idx * 100);
+        }
+      });
+    }, { threshold: 0.2 });
+    timelineItems.forEach(item => timelineObserver.observe(item));
+
+    /* --- NAVBAR SCROLL --- */
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > 50) {
+        navbar.style.background = 'rgba(5,5,5,0.9)';
+        navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+      } else {
+        navbar.style.background = 'rgba(5,5,5,0.65)';
+        navbar.style.boxShadow = 'none';
+      }
+      lastScroll = current;
+    });
+
+    /* --- MOBILE MENU --- */
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>
